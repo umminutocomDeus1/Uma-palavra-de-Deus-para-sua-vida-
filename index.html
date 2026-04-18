@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um Minuto com Deus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #ffd700;
+    --glass: rgba(255,255,255,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #fff;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9)),
+    url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+.sub {
+    font-size: 14px;
+    opacity: 0.8;
+    margin: 10px 0 20px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ffd700, #ffb300);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.resultado {
+    margin-top: 20px;
+}
+
+.mensagem {
+    font-size: 20px;
+}
+
+.versiculo {
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.salmo {
+    color: #ffd700;
+    margin-top: 5px;
+}
+
+.apoio a {
+    display: block;
+    padding: 14px;
+    border-radius: 12px;
+    background: #00c853;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+}
+
+@media (min-width: 768px) {
+    .app {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="card">
+        <h1>🙏 Um Minuto com Deus</h1>
+        <div class="sub">Receba uma palavra para sua vida</div>
+
+        <button onclick="gerar()">Receber Palavra</button>
+
+        <div class="resultado" id="resultado"></div>
+    </div>
+
+    <div class="card apoio">
+        <h2>💖 Apoie o projeto</h2>
+        <p class="sub">Ajude a espalhar a palavra de Deus</p>
+
+        <a href="https://link.mercadopago.com.br/umminutocomdeus" target="_blank">
+            Apoiar agora
+        </a>
+    </div>
+
+</div>
+
+<audio id="som">
+<source src="https://www.soundjay.com/buttons/sounds/button-3.mp3">
+</audio>
+
+<script>
+const mensagens = [
+"Deus está preparando algo grande para você.",
+"Você não está sozinho, Deus está ao seu lado.",
+"Confie, tudo está no controle de Deus.",
+"Hoje será um dia de vitória.",
+"Deus abre portas que ninguém pode fechar."
+];
+
+const versiculos = [
+"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará. (Salmos 37:5)",
+"O Senhor é o meu pastor, nada me faltará. (Salmos 23:1)",
+"Posso todas as coisas naquele que me fortalece. (Filipenses 4:13)"
+];
+
+const salmos = [
+"Salmo 23",
+"Salmo 91",
+"Salmo 121"
+];
+
+function gerar() {
+    document.getElementById("som").play();
+
+    let msg = mensagens[Math.floor(Math.random() * mensagens.length)];
+    let ver = versiculos[Math.floor(Math.random() * versiculos.length)];
+    let sal = salmos[Math.floor(Math.random() * salmos.length)];
+
+    document.getElementById("resultado").innerHTML = `
+        <div class="mensagem">${msg}</div>
+        <div class="versiculo">${ver}</div>
+        <div class="salmo">${sal}</div>
+    `;
+}
+</script>
+
+</body>
+</html>
